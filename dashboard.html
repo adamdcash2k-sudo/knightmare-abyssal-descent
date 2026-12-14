@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KNIGHTMARE — Command Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070507; --panel:#0e0a0e; --panel2:#130d13;
+  --blood:#a31621; --blood-bright:#d7263d; --bone:#e8e0d0; --ash:#9a8f8a;
+  --midnight:#16213e; --gold:#b08d4f; --line:#3a2430;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--bone);font-family:'IM Fell English',Georgia,serif;
+  background-image:radial-gradient(ellipse 90% 480px at 50% -120px,rgba(163,22,33,.35),transparent 70%),
+                   radial-gradient(ellipse 70% 600px at 50% 115%,rgba(22,33,62,.5),transparent 70%);}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
+/* ── masthead ─────────────────────────────── */
+.masthead{position:relative;text-align:center;padding:54px 10px 30px;overflow:hidden}
+.moon{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#e0455a,#a31621 55%,#5c0a12 100%);
+  box-shadow:0 0 90px 30px rgba(215,38,61,.35);opacity:.9}
+.masthead .over{position:relative;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.55em;color:var(--ash);text-transform:uppercase}
+.masthead h1{position:relative;font-family:'Cinzel',serif;font-weight:900;font-size:clamp(44px,9vw,92px);
+  letter-spacing:.14em;line-height:1.02;margin:10px 0 4px;color:var(--bone);
+  text-shadow:0 2px 0 #000,0 0 34px rgba(215,38,61,.55)}
+.masthead .sub{position:relative;font-style:italic;font-size:clamp(15px,2.6vw,20px);color:#cbb9a8}
+.masthead .rule{position:relative;margin:22px auto 0;max-width:640px;display:flex;align-items:center;gap:14px;color:var(--blood-bright)}
+.masthead .rule::before,.masthead .rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--blood),transparent)}
+.dateline{position:relative;margin-top:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ash);text-transform:uppercase}
+/* ── ticker ───────────────────────────────── */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0a060a;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:#cbb9a8;
+  padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticker span{margin:0 26px}.ticker b{color:var(--blood-bright);font-weight:700}
+/* ── grid + panels ────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:22px}
+.panel{grid-column:span 12;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);outline:1px solid #000;outline-offset:-5px;
+  padding:20px 22px;position:relative}
+.panel::before{content:"◈";position:absolute;top:8px;right:12px;color:var(--blood);font-size:13px}
+.panel h2{font-family:'Cinzel',serif;font-weight:700;font-size:19px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--bone);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.panel h2 small{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:10px;
+  letter-spacing:.34em;color:var(--ash);margin-top:5px;text-transform:uppercase}
+@media(min-width:760px){.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}}
+/* tonight */
+.tonight{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.tonight .big{font-family:'Cinzel',serif;font-size:clamp(24px,4.4vw,38px);font-weight:700;letter-spacing:.06em}
+.tonight .big em{color:var(--blood-bright);font-style:normal}
+.tonight p{color:#cbb9a8;font-size:16px;max-width:520px;margin-top:6px}
+.btn{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--bone);text-decoration:none;border:1px solid var(--blood);padding:12px 20px;background:rgba(163,22,33,.16)}
+.btn:hover{background:rgba(215,38,61,.32)}
+.btn.ghost{border-color:var(--line);background:transparent}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(5,1fr)}}
+.metric{text-align:center;border:1px solid var(--line);padding:14px 6px;background:#0a060a}
+.metric .n{font-family:'Cinzel',serif;font-size:30px;font-weight:700;color:var(--bone)}
+.metric .l{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.26em;color:var(--ash);text-transform:uppercase;margin-top:4px}
+.metric .d{font-family:'Space Mono',monospace;font-size:10px;color:var(--blood-bright);margin-top:3px}
+/* lists */
+ul.rows{list-style:none}
+ul.rows li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dotted #33222c;font-size:16.5px}
+ul.rows li:last-child{border-bottom:none}
+ul.rows .tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;white-space:nowrap;padding-top:4px}
+ul.rows a{color:var(--bone);text-decoration:none;border-bottom:1px solid var(--blood)}
+.lede{font-size:17.5px;line-height:1.55;color:#ddd2c2}
+.lede em{color:var(--blood-bright)}
+.seats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:15.5px}
+@media(min-width:760px){.seats{grid-template-columns:repeat(4,1fr)}}
+.seats div{border-bottom:1px dotted #33222c;padding:6px 0}
+.seats b{font-family:'Cinzel',serif;letter-spacing:.08em;font-size:14px}
+.seats span{display:block;font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.24em;color:var(--ash);text-transform:uppercase}
+footer{text-align:center;margin-top:44px;color:var(--ash);font-size:14px;font-style:italic}
+footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.4em;text-transform:uppercase;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="moon"></div>
+    <div class="over">Knightmare Productions Presents</div>
+    <h1>KNIGHTMARE</h1>
+    <div class="sub">The Command Dashboard of MOURNING:STAR</div>
+    <div class="rule">◈</div>
+    <div class="dateline">Sunday · December 13, 2026 · Stephenville, Texas</div>
+  </header>
+
+  <div class="ticker">
+    <span><b>◈</b> CIRCLE OF LILITH — OUT NOW</span><span><b>◈</b> K.I.S.A. ENTERED · MUSIC ROUNDTABLE · CLOSES DEC 24</span><span><b>◈</b> THE KNIGHTMARE SAGA — FREE AT THE DOOR</span><span><b>◈</b> ABYSSAL DESCENT — PLAYABLE</span><span><b>◈</b> LUST IS COMPLETE</span>
+  </div>
+
+  <div class="grid">
+
+    <section class="panel c8">
+      <h2>Tonight<small>The Ritual · TikTok Live</small></h2>
+      <div class="tonight">
+        <div>
+          <div class="big">Live <em>Tue · Fri · Sat · Sun</em></div>
+          <p>Southern gothic soul rock, played live in the dark. Guitar, ritual dress, the descent in progress. Come stand with us.</p>
+        </div>
+        <a class="btn" href="https://www.tiktok.com/@mourningstarxxx">Enter the Room</a>
+      </div>
+    </section>
+
+    <section class="panel c4">
+      <h2>The Door<small>Free · Start Here</small></h2>
+      <p class="lede">Every layer has a door. <em>The Knightmare Saga</em> is free — the story behind the songs, eight pages into the dark.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://morningstarllc.gumroad.com/l/xixhea">Take the Saga</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>The Signal<small>Audience · Updated Daily</small></h2>
+      <div class="metrics">
+        <div class="metric"><div class="n">1,959</div><div class="l">TikTok</div><div class="d">▲ 4</div></div>
+        <div class="metric"><div class="n">242</div><div class="l">Instagram</div><div class="d">▲ 2</div></div>
+        <div class="metric"><div class="n">6</div><div class="l">Spotify / mo</div><div class="d">— flat</div></div>
+        <div class="metric"><div class="n">23</div><div class="l">YouTube</div><div class="d">1,716 views</div></div>
+        <div class="metric"><div class="n">45</div><div class="l">Live Record</div><div class="d">Dec 12 · 31 min</div></div>
+      </div>
+    </section>
+
+    <section class="panel c6">
+      <h2>The Music<small>MOURNING:STAR · The Descent, Layer by Layer</small></h2>
+      <ul class="rows">
+        <li><span><a href="https://open.spotify.com/track/6oJFuIXfixkvGaShft3AjD">Circle of Lilith</a> — the gate is open</span><span class="tag">Lust · Out</span></li>
+        <li><span><a href="https://open.spotify.com/track/3PHibd7nuyXidiLLmyjalX">K.I.S.A.</a> — the first wound</span><span class="tag">Lust · Out</span></li>
+        <li><span>Harlequinn — the carnival waits</span><span class="tag">Lust · Forging</span></li>
+        <li><span>Asylum · CoagulaEssence · Relapse</span><span class="tag">Next Gates</span></li>
+      </ul>
+    </section>
+
+    <section class="panel c6">
+      <h2>The Descent<small>Play It · Read It</small></h2>
+      <ul class="rows">
+        <li><span><a href="https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/">Abyssal Descent</a> — 18 stages, road to black hole</span><span class="tag">Game</span></li>
+        <li><span><a href="https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/descent.html">Descent Atlas</a> — the layers, mapped</span><span class="tag">Lore</span></li>
+        <li><span>The people are trapped there. He crosses because he changed.</span><span class="tag">The Law</span></li>
+      </ul>
+    </section>
+
+    <section class="panel c8">
+      <h2>The Council<small>Knightmare Executive · Reports Every Friday</small></h2>
+      <div class="seats">
+        <div><b>MOURNING:STAR</b><span>Chief Executive</span></div>
+        <div><b>Luminarch</b><span>Co-Chief Executive</span></div>
+        <div><b>Umbrix</b><span>Chief of Staff</span></div>
+        <div><b>Paimon</b><span>Marketing</span></div>
+        <div><b>Vassago</b><span>Strategy</span></div>
+        <div><b>Belial</b><span>Operations</span></div>
+        <div><b>Bune</b><span>Finance</span></div>
+        <div><b>Marbas</b><span>Technology</span></div>
+      </div>
+    </section>
+
+    <section class="panel c4">
+      <h2>The Reliquary<small>Store · Gumroad</small></h2>
+      <ul class="rows">
+        <li><span><a href="https://morningstarllc.gumroad.com/l/xixhea">Knightmare Saga</a></span><span class="tag">Free</span></li>
+        <li><span>How to Become a Vampire</span><span class="tag">$9.99</span></li>
+        <li><span>Building a Brand</span><span class="tag">$9.99</span></li>
+        <li><span><a href="https://morningstarllc.gumroad.com/l/quchyx">Both Editions</a></span><span class="tag">$14.99</span></li>
+      </ul>
+    </section>
+
+    <section class="panel c4">
+      <h2>Listening<small>Podcasts &amp; Research</small></h2>
+      <ul class="rows">
+        <li><span>The Magnificent Others — Chelsea Wolfe</span><span class="tag">Heard</span></li>
+        <li><span>Acid for Squares — Fascial Maneuvers</span><span class="tag">Thread</span></li>
+        <li><span>The Mystai — chaos magick &amp; the hypersigil</span><span class="tag">Thread</span></li>
+      </ul>
+    </section>
+
+    <section class="panel c4">
+      <h2>The Grimoire<small>Occult · Workings &amp; Library</small></h2>
+      <ul class="rows">
+        <li><span>Working #6 — the Crossroads</span><span class="tag">Open</span></li>
+        <li><span>Working #5 — the Veil Declaration</span><span class="tag">Pending</span></li>
+        <li><span>31 references · 21 entities</span><span class="tag">Library</span></li>
+      </ul>
+    </section>
+
+    <section class="panel c4">
+      <h2>The Sky<small>Knightmare Knews · Daily</small></h2>
+      <p class="lede">The day's sky, the world's weather, the strange and the sourced — <em>refreshed every morning</em> by the Council.</p>
+      <p style="margin-top:12px"><a class="btn ghost" href="https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/hub.html">All Doors</a></p>
+    </section>
+
+  </div>
+
+  <footer>
+    “I know what happened before the beginning, and we have all been here many times before.”
+    <div class="sig">◈ Knightmare Productions · MOURNING:STAR ◈</div>
+  </footer>
+
+</div>
+</body>
+</html>
