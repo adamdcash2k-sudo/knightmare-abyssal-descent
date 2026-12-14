@@ -44,3 +44,13 @@ Castle Knightmare remains as a bonus mode.
 Canon rules for changes: Adam is final ruler of the storyline. Nothing beyond the black hole is invented until he rules it. The harlequin at the Carnival gate stays anonymous. The shadowed seat in Violence stays empty. No real names, ever.
 
 — Knightmare Productions
+
+## Mechanics (v2 — Dec 13, 2026)
+
+- **Movement:** velocity-based with acceleration/friction; analog joystick speed; aim follows your movement direction (8-way), not just cardinal facing. Ice (Treachery) slides with freezing-wind drift; black water and greasy rain slow you.
+- **Guitar strike:** directional arc — you hit what you face. Three-hit combo (RIFF ×1 → ×2 → ×3 FINISHER: +65% damage, big knockback, triple sonic riff). Riffs pierce through enemies. Hold J / hold STRIKE to keep swinging; inputs buffer between swings. Hits land with hitstop, knockback, and stagger.
+- **Dodge:** directional dash with i-frames and afterimages; cancels your swing; HUD shows when it's ready.
+- **Enemies:** separation steering (no stacking), telegraphed melee windups (red ring) and ranged charge-ups (purple glow), casters keep distance and lead their shots.
+- **Rewards:** ash orbs burst from kills and magnet to you; occasional heart drops. Level, ash, and stats now carry across layers — the Descent is one walk, not eighteen resets.
+- **Camera:** lookahead toward movement/aim, clamped to the layer.
+- **Feedback:** hurt vignette, low-HP pulse, combo counter, dodge-ready indicator.
