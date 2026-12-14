@@ -1,26 +1,46 @@
 # Knightmare: Abyssal Descent
 
-A pixel-art top-down dungeon crawler for Knightmare Productions. You are MourningStar. Enter the Descent.
+The Descent, playable. MourningStar walks Hell layer by layer with Lilith on his back and the Knightmare shadow at his shoulder, following a scarlet thread to the throne.
 
-## Play
+**Play:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/
+**Link hub:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/hub.html
+**Descent Atlas:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/descent.html
 
-Open `index.html` in any modern browser. No build step, no dependencies, no external assets — the whole game is one self-contained file.
+## The Law
 
-## The Descent
+The people are trapped there. Not placed — trapped. Every figure in every layer is rooted in it; they do not leave, follow, or get freed. Adam is the only one who crosses. The Descent is a passage, not a rescue.
 
-- Hand-designed Castle Knightmare dungeon: entrance, skeleton ambush room, spike-trap corridor, treasure vault, Sigil-Key boss gate, and the Dread Warden's arena
-- Enemies: Husk Skeletons, brass clockwork Architect Acolytes, and the abyssal spider boss
-- Loot with stat tooltips and equip comparison (ATK / DEF / HP / MP / resists), gold, potions, Scarlet Breath shards
-- XP and level-ups, minimap, hotbar, pause, death/retry, victory screen
-- Procedural pixel-art sprites and dark-ambient WebAudio sound — everything generated in code
+The trapped are unnamed silhouettes. No real person is named, fought, or rescued in this game. Hazards are environmental: the layers themselves.
 
-## Controls
+## The Walk (18 stages)
 
-- Move: WASD / arrow keys (or the on-screen joystick on touch devices)
-- Attack: Space or J (or the attack button on touch)
-- Interact / loot / open: E
-- Equipment: I
+0. **The Road** — first divorce, the desert, the mirror in the Lizard King's Cave, Three Forks Pub burns on the succession, the Crossroads trade: father's butterscotch Telecaster for Lilith, the white Ibanez
+1. **The Cemetery & Abaddon's Mouth** — teeth for an archway, throat for a road
+2. **Crossing of the Styx** — Charon poles the black river
+3. **The Grand Corridor** — ribcage arches, demon statues, bowls of red fire
+4. **The Stairway Down** — all of Hell in concentric rings
+5. **The Vestibule — the Almost** — grey ash, a blank banner, wasps
+6. **Limbo — the Green Meadow of Almost** — seven-walled castle, silent instruments
+7. **Lust — the Circle of Lilith** — the wood of wanting; the Carnival of Sins inside it
+8. **Gluttony — the Mouth That Eats Itself** — greasy rain, throat-ground, the three-headed hound
+9. **Greed — the Counting House** — green bank lamps, counting that never reaches a total
+10. **Wrath — the Black Water** — submerged to the chin; Adam's own wrath stays on the bank
+11. **Heresy — the Chapels That Forgot** — white chapels, tombs burning without light
+12. **The Forest of Suicide** — thorn trees, harpies; crossed by restraint — you tear nothing
+13. **Violence — the River** — boiling blood, centaurs, one shadowed empty seat
+14. **Fraud — the Ditches of Mouths** — ten ditches, mirrors that will not stop talking
+15. **Treachery — the Ice** — the bottom is not fire
+16. **The Throne** — Lucifer and Lilith before the black hole; patience, not a boss fight
+17. **Through the Black Hole** — ending on the crossing; beyond is unruled
 
-## Stack
+Castle Knightmare remains as a bonus mode.
 
-Single HTML file. Canvas 2D rendering, WebAudio for sound. No frameworks, no engine, no build tools.
+## Building on it together
+
+- `index.html` — the whole game in one self-contained file (art inlined, procedural audio, no build step). Edit it directly; GitHub Pages serves `main` root, so a commit to `main` is live in about a minute.
+- `hub.html` — Knightmare link hub
+- `descent.html` — public Descent lore atlas
+
+Canon rules for changes: Adam is final ruler of the storyline. Nothing beyond the black hole is invented until he rules it. The harlequin at the Carnival gate stays anonymous. The shadowed seat in Violence stays empty. No real names, ever.
+
+— Knightmare Productions
