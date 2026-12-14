@@ -8,97 +8,132 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --black:#0a0605; --iron:#1c130e; --iron2:#261a12; --rust:#6e3b22; --rust-lt:#9a5a33;
-  --blood:#a31621; --screen:#e02b3c; --ember:#ff7a3c; --candle:#e8a94e;
-  --bone:#ead9c2; --ash:#a68f7a; --line:#4a3220;
+  --black:#080504; --iron:#1a110b; --iron2:#251812; --rust:#7a4426; --rust-lt:#a86a3c;
+  --blood:#a31621; --screen:#ff2e42; --ember:#ff7a3c; --candle:#f0b45c;
+  --bone:#efdfc6; --ash:#b39a7e; --line:#54371f;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{color:var(--bone);font-family:'IM Fell English',Georgia,serif;background:var(--black);
-  background-image:radial-gradient(ellipse 100% 560px at 50% -140px,rgba(163,22,33,.32),transparent 70%),
-                   radial-gradient(ellipse 80% 700px at 50% 112%,rgba(110,59,34,.35),transparent 70%);}
+html{scroll-behavior:smooth}
+body{color:var(--bone);font-family:'IM Fell English',Georgia,serif;background:var(--black);overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 420px 300px at 6% 12%,rgba(240,180,92,.13),transparent 70%),
+    radial-gradient(ellipse 380px 280px at 94% 30%,rgba(240,180,92,.10),transparent 70%),
+    radial-gradient(ellipse 460px 340px at 4% 68%,rgba(240,180,92,.09),transparent 70%),
+    radial-gradient(ellipse 110% 620px at 50% -160px,rgba(163,22,33,.34),transparent 70%),
+    radial-gradient(ellipse 90% 760px at 50% 114%,rgba(122,68,38,.4),transparent 72%);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 120% 105% at 50% 45%,transparent 58%,rgba(0,0,0,.72) 100%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
-.wrap{max-width:1220px;margin:0 auto;padding:0 16px 70px}
-/* ── masthead ── */
-.masthead{text-align:center;padding:46px 8px 8px;position:relative}
-.masthead .over{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.55em;color:var(--ash);text-transform:uppercase}
-.masthead h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(46px,10vw,104px);letter-spacing:.13em;line-height:1.02;
-  margin:10px 0 2px;color:var(--bone);text-shadow:0 2px 0 #000,0 0 40px rgba(224,43,60,.5),0 0 90px rgba(255,122,60,.25)}
-.masthead .sub{font-style:italic;font-size:clamp(15px,2.8vw,21px);color:#d8c3a5}
-.masthead .rule{margin:20px auto 0;max-width:680px;display:flex;align-items:center;gap:14px;color:var(--screen)}
-.masthead .rule::before,.masthead .rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rust-lt),transparent)}
-.dateline{margin-top:13px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ash);text-transform:uppercase}
-/* ── hero CRT ── */
-.crt{margin:26px auto 0;max-width:980px;padding:14px;border-radius:18px;position:relative;
-  background:linear-gradient(160deg,#3a2617,#1c130e 45%,#120c08);
-  border:1px solid #5a3d24;box-shadow:inset 0 1px 0 rgba(232,169,78,.25),inset 0 -14px 30px rgba(0,0,0,.7),0 24px 60px rgba(0,0,0,.8)}
-.crt .screen{position:relative;border-radius:10px;overflow:hidden;border:1px solid #000;
-  box-shadow:inset 0 0 60px rgba(0,0,0,.85)}
-.crt img{display:block;width:100%;height:auto;filter:saturate(1.08) contrast(1.05)}
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 80px;position:relative;z-index:2}
+/* ── masthead: hanging banner ── */
+.masthead{text-align:center;padding:52px 8px 6px;position:relative}
+.masthead::before{content:"◉";display:block;font-size:30px;color:var(--screen);
+  text-shadow:0 0 24px rgba(255,46,66,.85);margin-bottom:14px}
+.masthead .over{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.6em;color:var(--ash);text-transform:uppercase}
+.masthead h1{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(48px,10.5vw,112px);letter-spacing:.13em;line-height:1.02;
+  margin:12px 0 4px;color:var(--bone);
+  text-shadow:0 2px 0 #000,0 0 44px rgba(255,46,66,.55),0 0 110px rgba(255,122,60,.3)}
+.masthead .sub{font-style:italic;font-size:clamp(15px,2.8vw,21px);color:#dec7a6}
+.masthead .rule{margin:22px auto 0;max-width:720px;display:flex;align-items:center;gap:16px;color:var(--screen);font-size:15px}
+.masthead .rule::before,.masthead .rule::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--rust-lt),var(--blood),var(--rust-lt),transparent)}
+.dateline{margin-top:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.32em;color:var(--ash);text-transform:uppercase}
+/* ── hero monitor ── */
+.crt{margin:30px auto 0;max-width:1020px;padding:16px 16px 10px;border-radius:20px;position:relative;
+  background:linear-gradient(158deg,#452b18,#20140c 42%,#120b07 78%,#2a1a0f);
+  border:1px solid #6b4525;
+  box-shadow:inset 0 1px 0 rgba(240,180,92,.35),inset 0 -18px 34px rgba(0,0,0,.75),
+             0 30px 70px rgba(0,0,0,.85),0 0 90px rgba(163,22,33,.22)}
+.crt::before,.crt::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e0a866,#4a2c17 72%);box-shadow:0 1px 3px #000}
+.crt::before{top:12px;left:12px}.crt::after{top:12px;right:12px}
+.crt .screen{position:relative;border-radius:12px;overflow:hidden;border:1px solid #000;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.9),0 0 44px rgba(255,46,66,.18)}
+.crt img{display:block;width:100%;height:auto;filter:saturate(1.12) contrast(1.06) brightness(1.02)}
 .crt .screen::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),
-             radial-gradient(ellipse 90% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
-.crt .caption{display:flex;justify-content:space-between;align-items:center;padding:11px 6px 2px;
-  font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.3em;color:var(--ash);text-transform:uppercase}
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px),
+             radial-gradient(ellipse 92% 92% at 50% 50%,transparent 52%,rgba(0,0,0,.6) 100%),
+             linear-gradient(112deg,rgba(255,235,200,.07) 0%,transparent 34%)}
+.crt .caption{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 4px;
+  font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.32em;color:var(--ash);text-transform:uppercase}
 .pilot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--screen);
-  box-shadow:0 0 10px 2px rgba(224,43,60,.8);animation:flicker 3.4s infinite}
-@keyframes flicker{0%,100%{opacity:1}88%{opacity:1}90%{opacity:.35}92%{opacity:1}96%{opacity:.55}}
+  box-shadow:0 0 12px 3px rgba(255,46,66,.85);animation:flicker 3.4s infinite;vertical-align:middle}
+@keyframes flicker{0%,100%{opacity:1}88%{opacity:1}90%{opacity:.3}92%{opacity:1}96%{opacity:.5}}
 /* ── ticker ── */
-.ticker{margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0806;
-  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:#d8c3a5;padding:10px 0;overflow:hidden;white-space:nowrap}
-.ticker span{margin:0 26px}.ticker b{color:var(--screen)}
-/* ── panels: riveted iron plates ── */
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:24px}
-.panel{grid-column:span 12;position:relative;padding:22px 24px;border-radius:8px;
-  background:linear-gradient(165deg,var(--iron2),var(--iron) 55%,#140d09);
+.ticker{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,transparent,#120a06 12%,#120a06 88%,transparent);
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.13em;color:#dec7a6;
+  padding:11px 0;overflow:hidden;white-space:nowrap;text-shadow:0 0 12px rgba(255,122,60,.35)}
+.ticker span{margin:0 28px}.ticker b{color:var(--screen)}
+/* ── panels: rusted CRT units ── */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:26px}
+.panel{grid-column:span 12;position:relative;padding:26px 26px 24px;border-radius:12px;
+  background:linear-gradient(162deg,var(--iron2),var(--iron) 52%,#110a06);
   border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(232,169,78,.14),inset 0 0 44px rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.6)}
-.panel::before,.panel::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#c98d54,#4a2c17 70%);box-shadow:0 1px 2px #000}
-.panel::before{top:9px;left:9px}.panel::after{top:9px;right:9px}
-.panel h2{font-family:'Cinzel',serif;font-weight:700;font-size:19px;letter-spacing:.22em;text-transform:uppercase;
-  border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  box-shadow:inset 0 1px 0 rgba(240,180,92,.16),inset 0 0 54px rgba(0,0,0,.6),0 16px 38px rgba(0,0,0,.65);
+  transition:box-shadow .35s ease,border-color .35s ease}
+.panel:hover{border-color:#7a4a28;box-shadow:inset 0 1px 0 rgba(240,180,92,.22),inset 0 0 54px rgba(0,0,0,.5),
+  0 16px 38px rgba(0,0,0,.65),0 0 34px rgba(163,22,33,.28)}
+.panel::before,.panel::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d99e5c,#4a2c17 72%);box-shadow:0 1px 2px #000;z-index:3}
+.panel::before{top:10px;left:10px}.panel::after{top:10px;right:10px}
+.panel .bezel{display:flex;justify-content:space-between;align-items:center;margin:-8px 2px 14px;
+  font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.34em;color:#8a6f52;text-transform:uppercase}
+.panel h2{font-family:'Cinzel',serif;font-weight:700;font-size:20px;letter-spacing:.24em;text-transform:uppercase;
+  border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:15px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  text-shadow:0 0 20px rgba(255,122,60,.28)}
 .panel h2 small{font-family:'Space Mono',monospace;font-weight:400;font-size:9.5px;letter-spacing:.3em;color:var(--ash);text-transform:uppercase;text-align:right}
 @media(min-width:780px){.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}}
 .tonight{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.tonight .big{font-family:'Cinzel',serif;font-size:clamp(24px,4.6vw,40px);font-weight:700;letter-spacing:.05em}
-.tonight .big em{color:var(--screen);font-style:normal;text-shadow:0 0 22px rgba(224,43,60,.6)}
-.tonight p{color:#d8c3a5;font-size:16.5px;max-width:540px;margin-top:7px;line-height:1.5}
-.btn{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--bone);text-decoration:none;border:1px solid var(--blood);padding:13px 22px;border-radius:4px;
-  background:linear-gradient(180deg,rgba(224,43,60,.28),rgba(163,22,33,.14));box-shadow:0 0 18px rgba(163,22,33,.35)}
-.btn:hover{background:rgba(224,43,60,.4)}
-.btn.ghost{border-color:var(--line);background:rgba(0,0,0,.3);box-shadow:none}
+.tonight .big{font-family:'Cinzel',serif;font-size:clamp(25px,4.6vw,41px);font-weight:700;letter-spacing:.05em}
+.tonight .big em{color:var(--screen);font-style:normal;text-shadow:0 0 26px rgba(255,46,66,.7)}
+.tonight p{color:#dec7a6;font-size:16.5px;max-width:540px;margin-top:7px;line-height:1.55}
+.btn{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--bone);text-decoration:none;border:1px solid var(--blood);padding:13px 24px;border-radius:5px;
+  background:linear-gradient(180deg,rgba(255,46,66,.32),rgba(163,22,33,.15));
+  box-shadow:0 0 22px rgba(163,22,33,.45),inset 0 1px 0 rgba(255,200,180,.3)}
+.btn:hover{background:rgba(255,46,66,.45)}
+.btn.ghost{border-color:var(--line);background:rgba(0,0,0,.35);box-shadow:none}
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:780px){.metrics{grid-template-columns:repeat(5,1fr)}}
-.metric{text-align:center;border:1px solid var(--line);border-radius:6px;padding:16px 6px;
-  background:radial-gradient(ellipse 120% 130% at 50% 0%,rgba(224,43,60,.14),#0d0806 70%)}
-.metric .n{font-family:'Cinzel',serif;font-size:32px;font-weight:700;text-shadow:0 0 18px rgba(255,122,60,.35)}
+.metric{text-align:center;border:1px solid var(--line);border-radius:8px;padding:17px 6px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 130% 140% at 50% -10%,rgba(255,46,66,.2),#0d0705 72%)}
+.metric::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.metric .n{font-family:'Cinzel',serif;font-size:33px;font-weight:700;color:#fff3df;
+  text-shadow:0 0 22px rgba(255,122,60,.55),0 0 46px rgba(255,46,66,.35)}
 .metric .l{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.26em;color:var(--ash);text-transform:uppercase;margin-top:5px}
 .metric .d{font-family:'Space Mono',monospace;font-size:10px;color:var(--ember);margin-top:3px}
 ul.rows{list-style:none}
-ul.rows li{display:flex;justify-content:space-between;gap:14px;padding:9.5px 0;border-bottom:1px dotted #3d2817;font-size:16.5px;line-height:1.4}
+ul.rows li{display:flex;justify-content:space-between;gap:14px;padding:9.5px 0;border-bottom:1px dotted #45301b;font-size:16.5px;line-height:1.45}
 ul.rows li:last-child{border-bottom:none}
 ul.rows .tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--candle);text-transform:uppercase;white-space:nowrap;padding-top:4px}
 ul.rows a{color:var(--bone);text-decoration:none;border-bottom:1px solid var(--blood)}
-.lede{font-size:17.5px;line-height:1.55;color:#e2d2b8}.lede em{color:var(--screen)}
+ul.rows a:hover{color:#fff;text-shadow:0 0 14px rgba(255,46,66,.7)}
+.lede{font-size:17.5px;line-height:1.58;color:#e8d8bc}.lede em{color:var(--screen)}
 .seats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;font-size:15.5px}
 @media(min-width:780px){.seats{grid-template-columns:repeat(4,1fr)}}
-.seats div{border-bottom:1px dotted #3d2817;padding:7px 0}
+.seats div{border-bottom:1px dotted #45301b;padding:7px 0}
 .seats b{font-family:'Cinzel',serif;letter-spacing:.08em;font-size:14px}
 .seats span{display:block;font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.24em;color:var(--ash);text-transform:uppercase;margin-top:2px}
-.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 @media(min-width:780px){.doors{grid-template-columns:repeat(4,1fr)}}
-.doors a{display:block;text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:6px;
-  color:var(--bone);text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.14em;font-size:14px;
-  background:linear-gradient(180deg,rgba(110,59,34,.22),rgba(0,0,0,.35))}
-.doors a:hover{border-color:var(--blood);box-shadow:0 0 16px rgba(163,22,33,.4)}
-.doors a span{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.26em;color:var(--ash);margin-top:4px;text-transform:uppercase}
-footer{text-align:center;margin-top:50px;color:var(--ash);font-size:15px;font-style:italic;line-height:1.6}
-footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.42em;text-transform:uppercase;margin-top:12px;color:#8a7260}
+.doors a{display:block;text-align:center;padding:16px 8px;border:1px solid var(--line);border-radius:8px;
+  color:var(--bone);text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.15em;font-size:14px;
+  background:linear-gradient(180deg,rgba(122,68,38,.28),rgba(0,0,0,.42));
+  box-shadow:inset 0 1px 0 rgba(240,180,92,.18)}
+.doors a:hover{border-color:var(--blood);box-shadow:0 0 20px rgba(163,22,33,.5)}
+.doors a span{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.26em;color:var(--ash);margin-top:5px;text-transform:uppercase}
+footer{text-align:center;margin-top:56px;color:var(--ash);font-size:15.5px;font-style:italic;line-height:1.65}
+footer::before{content:"◉";display:block;font-style:normal;color:var(--screen);font-size:20px;
+  text-shadow:0 0 18px rgba(255,46,66,.8);margin-bottom:16px}
+footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;letter-spacing:.44em;text-transform:uppercase;margin-top:14px;color:#8a6f52}
 </style>
 </head>
 <body>
+
 <div class="wrap">
 
   <header class="masthead">
@@ -121,6 +156,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
   <div class="grid">
 
     <section class="panel c8">
+      <div class="bezel"><span>CH-01</span><span><span class="pilot"></span></span></div>
       <h2>Tonight <small>The Ritual · TikTok Live</small></h2>
       <div class="tonight">
         <div>
@@ -132,12 +168,14 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c4">
+      <div class="bezel"><span>CH-02</span><span><span class="pilot"></span></span></div>
       <h2>The Door <small>Free · Start Here</small></h2>
       <p class="lede">Every layer has a door. <em>The Knightmare Saga</em> is free — eight pages into the dark, the story behind the songs.</p>
       <p style="margin-top:15px"><a class="btn" href="https://morningstarllc.gumroad.com/l/xixhea">Take the Saga</a></p>
     </section>
 
     <section class="panel">
+      <div class="bezel"><span>CH-03</span><span><span class="pilot"></span></span></div>
       <h2>The Signal <small>Audience · Refreshed Daily</small></h2>
       <div class="metrics">
         <div class="metric"><div class="n">1,959</div><div class="l">TikTok</div><div class="d">▲ 4 this week</div></div>
@@ -149,6 +187,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c6">
+      <div class="bezel"><span>CH-04</span><span><span class="pilot"></span></span></div>
       <h2>The Music <small>The Descent · Layer by Layer</small></h2>
       <ul class="rows">
         <li><span><a href="https://open.spotify.com/track/6oJFuIXfixkvGaShft3AjD">Circle of Lilith</a> — the gate is open</span><span class="tag">Lust · Out</span></li>
@@ -160,6 +199,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c6">
+      <div class="bezel"><span>CH-05</span><span><span class="pilot"></span></span></div>
       <h2>The Descent <small>Play It · Read It</small></h2>
       <ul class="rows">
         <li><span><a href="https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/">Abyssal Descent</a> — 18 stages, the road to the black hole</span><span class="tag">Game</span></li>
@@ -170,6 +210,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c8">
+      <div class="bezel"><span>CH-06</span><span><span class="pilot"></span></span></div>
       <h2>The Council <small>Executive · Reports Every Friday</small></h2>
       <div class="seats">
         <div><b>MOURNING:STAR</b><span>Chief Executive</span></div>
@@ -184,6 +225,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c4">
+      <div class="bezel"><span>CH-07</span><span><span class="pilot"></span></span></div>
       <h2>The Road Ahead <small>Dates on the Wall</small></h2>
       <ul class="rows">
         <li><span>Music Roundtable closes</span><span class="tag">Dec 24</span></li>
@@ -195,6 +237,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c4">
+      <div class="bezel"><span>CH-08</span><span><span class="pilot"></span></span></div>
       <h2>The Reliquary <small>Store · Gumroad</small></h2>
       <ul class="rows">
         <li><span><a href="https://morningstarllc.gumroad.com/l/xixhea">Knightmare Saga</a></span><span class="tag">Free</span></li>
@@ -206,6 +249,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c4">
+      <div class="bezel"><span>CH-09</span><span><span class="pilot"></span></span></div>
       <h2>Listening <small>Podcasts &amp; Research</small></h2>
       <ul class="rows">
         <li><span>The Magnificent Others — Chelsea Wolfe</span><span class="tag">Heard</span></li>
@@ -216,6 +260,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel c4">
+      <div class="bezel"><span>CH-10</span><span><span class="pilot"></span></span></div>
       <h2>The Grimoire <small>Occult · Workings</small></h2>
       <ul class="rows">
         <li><span>Working #6 — the Crossroads</span><span class="tag">Open</span></li>
@@ -226,14 +271,17 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel">
+      <div class="bezel"><span>CH-11</span><span><span class="pilot"></span></span></div>
       <h2>Knightmare Knews <small>Six Tabs · Refreshed Daily · Dec 13</small></h2>
       <div class="grid" style="margin-top:4px">
         <div class="panel c4" style="box-shadow:none">
-          <h2>Sky <small>Astrology</small></h2>
+          <div class="bezel"><span>CH-12</span><span><span class="pilot"></span></span></div>
+      <h2>Sky <small>Astrology</small></h2>
           <p class="lede"><em>A bright, restless Sunday</em> — Mercury sitting on natal Uranus, head firing faster than the day asks for. Ideas and lines arriving before there's anywhere to put them. Put it somewhere small; don't push the stiff door of money and reach today. The charge belongs to the live room.</p>
         </div>
         <div class="panel c4" style="box-shadow:none">
-          <h2>World <small>Heat 57 · Hot</small></h2>
+          <div class="bezel"><span>CH-13</span><span><span class="pilot"></span></span></div>
+      <h2>World <small>Heat 57 · Hot</small></h2>
           <p class="lede">Chokepoints under pressure — Hormuz claims, Ukraine truces on paper, leaders gathering in Miami while wars burn at the edges.</p>
           <ul class="rows">
             <li><span>Iran says five tankers hit naval mines in the Strait of Hormuz</span><span class="tag">Reuters</span></li>
@@ -243,7 +291,8 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
           </ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
-          <h2>Day <small>The Daybook</small></h2>
+          <div class="bezel"><span>CH-14</span><span><span class="pilot"></span></span></div>
+      <h2>Day <small>The Daybook</small></h2>
           <ul class="rows">
             <li><span>Mercury strikes Uranus — the Knightmare wakes wired on a quiet Sunday</span><span class="tag">Morning</span></li>
             <li><span>The Knightmare crosses every layer of Hell by midday — and still stops at the lit house door</span><span class="tag">Midday</span></li>
@@ -251,12 +300,14 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
           </ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
-          <h2>Temp <small>Tonight's Odds</small></h2>
+          <div class="bezel"><span>CH-15</span><span><span class="pilot"></span></span></div>
+      <h2>Temp <small>Tonight's Odds</small></h2>
           <div class="metric" style="margin-bottom:12px"><div class="n">54%</div><div class="l">Tonight · Dec 13</div><div class="d">rising</div></div>
           <p class="lede">A real shot tonight. The trajectory is momentum, not a promise — read nightly from the day's shape.</p>
         </div>
         <div class="panel c4" style="box-shadow:none">
-          <h2>Body <small>The Body Oracle</small></h2>
+          <div class="bezel"><span>CH-16</span><span><span class="pilot"></span></span></div>
+      <h2>Body <small>The Body Oracle</small></h2>
           <ul class="rows">
             <li><span>Weight 153 lb — up 11.5 since Nov 13</span><span class="tag">Dec 12</span></li>
             <li><span>Shift days 7,440 steps · off days 5,712</span><span class="tag">Movement</span></li>
@@ -265,13 +316,15 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
           </ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
-          <h2>Night <small>The Night Ledger</small></h2>
+          <div class="bezel"><span>CH-17</span><span><span class="pilot"></span></span></div>
+      <h2>Night <small>The Night Ledger</small></h2>
           <p class="lede">Latest entry: the lifelong recurring dream — the lit corner house at red sunset, voices behind the wooden fence, the front door never entered. Thirty years of approach. <em>It feels like where everyone will be waiting.</em></p>
         </div>
       </div>
     </section>
 
     <section class="panel c6">
+      <div class="bezel"><span>CH-18</span><span><span class="pilot"></span></span></div>
       <h2>The Live Room <small>What the Numbers Say</small></h2>
       <ul class="rows">
         <li><span>86% of viewers arrive by recommendation — strangers are the audience</span><span class="tag">Discovery</span></li>
@@ -282,6 +335,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     </section>
 
     <section class="panel">
+      <div class="bezel"><span>CH-19</span><span><span class="pilot"></span></span></div>
       <h2>Every Door <small>Knightmare Productions · All Surfaces</small></h2>
       <div class="doors">
         <a href="https://www.tiktok.com/@mourningstarxxx">TikTok<span>@mourningstarxxx</span></a>
@@ -304,5 +358,6 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
   </footer>
 
 </div>
+
 </body>
 </html>
