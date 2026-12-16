@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Knightmare">
+<meta name="theme-color" content="#080504">
 <title>KNIGHTMARE — Command Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -141,7 +146,8 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
     <h1>KNIGHTMARE</h1>
     <div class="sub">The Command Dashboard of MOURNING:STAR</div>
     <div class="rule">◈</div>
-    <div class="dateline">Sunday · December 13, 2026 · Stephenville, Texas</div>
+    <div class="dateline" data-field="dateline">Sunday · December 13, 2026 · Stephenville, Texas</div>
+    <div class="dateline" data-field="updated" style="margin-top:6px;letter-spacing:.18em">Last updated Dec 13, 2026</div>
   </header>
 
   <figure class="crt">
@@ -176,7 +182,7 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
 
     <section class="panel">
       <div class="bezel"><span>CH-03</span><span><span class="pilot"></span></span></div>
-      <h2>The Signal <small>Audience · Refreshed Daily</small></h2>
+      <h2>The Signal <small data-field="signalNote">Audience · as of Dec 13</small></h2>
       <div class="metrics">
         <div class="metric"><div class="n">1,959</div><div class="l">TikTok</div><div class="d">▲ 4 this week</div></div>
         <div class="metric"><div class="n">242</div><div class="l">Instagram</div><div class="d">▲ 2 this week</div></div>
@@ -272,53 +278,39 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
 
     <section class="panel">
       <div class="bezel"><span>CH-11</span><span><span class="pilot"></span></span></div>
-      <h2>Knightmare Knews <small>Six Tabs · Refreshed Daily · Dec 13</small></h2>
+      <h2>Knightmare Knews <small data-field="knewsNote">Six Tabs · Refreshed Daily · Dec 13</small></h2>
       <div class="grid" style="margin-top:4px">
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-12</span><span><span class="pilot"></span></span></div>
       <h2>Sky <small>Astrology</small></h2>
-          <p class="lede"><em>A bright, restless Sunday</em> — Mercury sitting on natal Uranus, head firing faster than the day asks for. Ideas and lines arriving before there's anywhere to put them. Put it somewhere small; don't push the stiff door of money and reach today. The charge belongs to the live room.</p>
+          <p class="lede" data-field="sky"></p>
         </div>
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-13</span><span><span class="pilot"></span></span></div>
-      <h2>World <small>Heat 57 · Hot</small></h2>
-          <p class="lede">Chokepoints under pressure — Hormuz claims, Ukraine truces on paper, leaders gathering in Miami while wars burn at the edges.</p>
-          <ul class="rows">
-            <li><span>Iran says five tankers hit naval mines in the Strait of Hormuz</span><span class="tag">Reuters</span></li>
-            <li><span>Ukraine: 80-plus missiles, a 3,404-prisoner swap</span><span class="tag">Wire</span></li>
-            <li><span>DR Congo Ebola cases top 13,000</span><span class="tag">UN News</span></li>
-            <li><span>Stephenville finds its way back to Arlington</span><span class="tag">Local</span></li>
-          </ul>
+      <h2>World <small data-field="worldHeat">Heat 57 · Hot</small></h2>
+          <p class="lede" data-field="worldLead"></p>
+          <ul class="rows" data-list="headlines"></ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-14</span><span><span class="pilot"></span></span></div>
       <h2>Day <small>The Daybook</small></h2>
-          <ul class="rows">
-            <li><span>Mercury strikes Uranus — the Knightmare wakes wired on a quiet Sunday</span><span class="tag">Morning</span></li>
-            <li><span>The Knightmare crosses every layer of Hell by midday — and still stops at the lit house door</span><span class="tag">Midday</span></li>
-            <li><span>The charge converts when the container is small and immediate</span><span class="tag">Pattern</span></li>
-          </ul>
+          <ul class="rows" data-list="daybook"></ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-15</span><span><span class="pilot"></span></span></div>
       <h2>Temp <small>Tonight's Odds</small></h2>
-          <div class="metric" style="margin-bottom:12px"><div class="n">54%</div><div class="l">Tonight · Dec 13</div><div class="d">rising</div></div>
-          <p class="lede">A real shot tonight. The trajectory is momentum, not a promise — read nightly from the day's shape.</p>
+          <div class="metric" style="margin-bottom:12px"><div class="n" data-field="odds">54%</div><div class="l" data-field="oddsLabel">Tonight · Dec 13</div><div class="d" data-field="oddsTrend">rising</div></div>
+          <p class="lede" data-field="oddsLead"></p>
         </div>
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-16</span><span><span class="pilot"></span></span></div>
       <h2>Body <small>The Body Oracle</small></h2>
-          <ul class="rows">
-            <li><span>Weight 153 lb — up 11.5 since Nov 13</span><span class="tag">Dec 12</span></li>
-            <li><span>Shift days 7,440 steps · off days 5,712</span><span class="tag">Movement</span></li>
-            <li><span>Heart coverage 15 of 30 days — partial</span><span class="tag">Watch</span></li>
-            <li><span>The body is working harder than the record shows</span><span class="tag">Read</span></li>
-          </ul>
+          <ul class="rows" data-list="body"></ul>
         </div>
         <div class="panel c4" style="box-shadow:none">
           <div class="bezel"><span>CH-17</span><span><span class="pilot"></span></span></div>
       <h2>Night <small>The Night Ledger</small></h2>
-          <p class="lede">Latest entry: the lifelong recurring dream — the lit corner house at red sunset, voices behind the wooden fence, the front door never entered. Thirty years of approach. <em>It feels like where everyone will be waiting.</em></p>
+          <p class="lede" data-field="night"></p>
         </div>
       </div>
     </section>
@@ -359,5 +351,16 @@ footer .sig{font-family:'Space Mono',monospace;font-style:normal;font-size:10px;
 
 </div>
 
+
+<script>
+(function(){
+  function set(f,v){var e=document.querySelector('[data-field="'+f+'"]');if(e&&v!=null)e.textContent=v;}
+  function list(name,items){var ul=document.querySelector('[data-list="'+name+'"]');if(!ul||!items)return;ul.innerHTML='';items.forEach(function(it){var li=document.createElement('li');var a=document.createElement('span');a.textContent=it.text;var b=document.createElement('span');b.className='tag';b.textContent=it.tag||'';li.appendChild(a);li.appendChild(b);ul.appendChild(li);});}
+  fetch('dashboard-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    ['dateline','updated','signalNote','knewsNote','sky','worldHeat','worldLead','odds','oddsLabel','oddsTrend','oddsLead','night'].forEach(function(f){set(f,d[f]);});
+    list('headlines',d.headlines);list('daybook',d.daybook);list('body',d.body);
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
