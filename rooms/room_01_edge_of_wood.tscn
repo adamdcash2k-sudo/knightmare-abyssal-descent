@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://knightroom01"]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="2_metsys"]
+
+[node name="Room01EdgeOfWood" type="Node2D"]
+script = ExtResource("1_room")
+variant = 1
+width_cells = 2
+
+[node name="RoomInstance" parent="." instance=ExtResource("2_metsys")]

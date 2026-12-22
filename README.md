@@ -1,56 +1,117 @@
-# Knightmare: Abyssal Descent
+# Knightmare: Abyssal Descent — Godot build
 
-The Descent, playable. MourningStar walks Hell layer by layer with Lilith on his back and the Knightmare shadow at his shoulder, following a scarlet thread to the throne.
+Castlevania-style side-scrolling descent, built clean on **Godot 4.8**
+(GL Compatibility renderer, GDScript) + **Metroidvania System (MetSys)**
+by KoBeWi. First playable slice: **Circle of Lilith**, end to end —
+title screen, tree-tunnel rooms under a blood moon, witch and wood-demon,
+Knightmare whisper triggers, Surrendered Key, chapel door marked
+"K.I.S.A. Beyond", save points, minimap and pause map.
 
-**Play:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/
-**Link hub:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/hub.html
-**Descent Atlas:** https://adamdcash2k-sudo.github.io/knightmare-abyssal-descent/descent.html
+Decided by Adam, Dec 21, 2026. This replaces the old top-down Abyssal
+Descent web game, hub, Descent Atlas, and dashboard — wiped from this
+repo with no archive at Adam's order.
 
-## The Law
+## Run it
 
-The people are trapped there. Not placed — trapped. Every figure in every layer is rooted in it; they do not leave, follow, or get freed. Adam is the only one who crosses. The Descent is a passage, not a rescue.
+After cloning, restore the full MetSys addon once (its binary map-theme
+textures are not stored in this repo):
 
-The trapped are unnamed silhouettes. No real person is named, fought, or rescued in this game. Hazards are environmental: the layers themselves.
+```
+bash tools/fetch_metsys.sh
+```
 
-## The Walk (18 stages)
+Open `project.godot` in Godot 4.8 (4.6+ should work; MetSys master
+targets 4.8) and press Play, or from a terminal:
 
-0. **The Road** — first divorce, the desert, the mirror in the Lizard King's Cave, Three Forks Pub burns on the succession, the Crossroads trade: father's butterscotch Telecaster for Lilith, the white Ibanez
-1. **The Cemetery & Abaddon's Mouth** — teeth for an archway, throat for a road
-2. **Crossing of the Styx** — Charon poles the black river
-3. **The Grand Corridor** — ribcage arches, demon statues, bowls of red fire
-4. **The Stairway Down** — all of Hell in concentric rings
-5. **The Vestibule — the Almost** — grey ash, a blank banner, wasps
-6. **Limbo — the Green Meadow of Almost** — seven-walled castle, silent instruments
-7. **Lust — the Circle of Lilith** — the wood of wanting; the Carnival of Sins inside it
-8. **Gluttony — the Mouth That Eats Itself** — greasy rain, throat-ground, the three-headed hound
-9. **Greed — the Counting House** — green bank lamps, counting that never reaches a total
-10. **Wrath — the Black Water** — submerged to the chin; Adam's own wrath stays on the bank
-11. **Heresy — the Chapels That Forgot** — white chapels, tombs burning without light
-12. **The Forest of Suicide** — thorn trees, harpies; crossed by restraint — you tear nothing
-13. **Violence — the River** — boiling blood, centaurs, one shadowed empty seat
-14. **Fraud — the Ditches of Mouths** — ten ditches, mirrors that will not stop talking
-15. **Treachery — the Ice** — the bottom is not fire
-16. **The Throne** — Lucifer and Lilith before the black hole; patience, not a boss fight
-17. **Through the Black Hole** — ending on the crossing; beyond is unruled
+```
+godot --path .
+```
 
-Castle Knightmare remains as a bonus mode.
+Headless verification:
 
-## Building on it together
+```
+godot --headless --path . res://tests/headless_test.tscn
+# expect: KNIGHTMARE_TEST_PASS
+```
 
-- `index.html` — the whole game in one self-contained file (art inlined, procedural audio, no build step). Edit it directly; GitHub Pages serves `main` root, so a commit to `main` is live in about a minute.
-- `hub.html` — Knightmare link hub
-- `descent.html` — public Descent lore atlas
+## Controls
 
-Canon rules for changes: Adam is final ruler of the storyline. Nothing beyond the black hole is invented until he rules it. The harlequin at the Carnival gate stays anonymous. The shadowed seat in Violence stays empty. No real names, ever.
+| Action | Keys |
+|---|---|
+| Move | A/D or ←/→ |
+| Jump | Space / W / ↑ (coyote time + jump buffer, variable height) |
+| Crouch | S / ↓ |
+| Attack (Lilith) | J / X |
+| Interact (door, save point) | E / K |
+| Map (pause) | M / Tab |
+| Pause-map | Esc / P |
+| Begin / confirm | Enter |
+| Continue (title, if save exists) | C |
 
-— Knightmare Productions
+## What MetSys does in this slice
 
-## Mechanics (v2 — Dec 13, 2026)
+- Addon in `addons/MetroidvaniaSystem/` (MIT, license kept), plugin enabled,
+  `MetSys` autoload singleton.
+- `rooms/MapData.txt`: 7 cells, 4 rooms, one layer ("Circle of Lilith"),
+  passages between rooms. Edit visually in the editor's Metroidvania System
+  database tab.
+- `resources/MetSysSettings.tres`: Exquisite map theme, cell size 960×540,
+  whole-room discovery.
+- Room transitions via the template `RoomTransitions` module; camera limits
+  from `RoomInstance`.
+- Surrendered Key registered as a MetSys storable object with map marker
+  (stable ID `circle_of_lilith/surrendered_key`), so it stays taken.
+- Minimap (top-right) and pause map use the template Minimap node.
+- Save/load via template `SaveManager` to
+  `user://knightmare_descent_save.sav` (key, health, room, position,
+  respawn point, completion, plus MetSys discovered/stored state).
 
-- **Movement:** velocity-based with acceleration/friction; analog joystick speed; aim follows your movement direction (8-way), not just cardinal facing. Ice (Treachery) slides with freezing-wind drift; black water and greasy rain slow you.
-- **Guitar strike:** directional arc — you hit what you face. Three-hit combo (RIFF ×1 → ×2 → ×3 FINISHER: +65% damage, big knockback, triple sonic riff). Riffs pierce through enemies. Hold J / hold STRIKE to keep swinging; inputs buffer between swings. Hits land with hitstop, knockback, and stagger.
-- **Dodge:** directional dash with i-frames and afterimages; cancels your swing; HUD shows when it's ready.
-- **Enemies:** separation steering (no stacking), telegraphed melee windups (red ring) and ranged charge-ups (purple glow), casters keep distance and lead their shots.
-- **Rewards:** ash orbs burst from kills and magnet to you; occasional heart drops. Level, ash, and stats now carry across layers — the Descent is one walk, not eighteen resets.
-- **Camera:** lookahead toward movement/aim, clamped to the layer.
-- **Feedback:** hurt vignette, low-HP pulse, combo counter, dodge-ready indicator.
+## Placeholder art — swapping in Adam's images
+
+Everything visual is drawn with shapes/colors in code. No third-party
+sprites or music, and Adam's actual "Circle of Lilith" recording is
+**not** embedded (release hold). Drop real art in piece by piece:
+
+- `assets/player/` — MourningStar sprite sheet → replace
+  `scripts/player_visual.gd` drawing (or swap `Visual` node for
+  `AnimatedSprite2D` in `scenes/player.tscn`).
+- `assets/enemies/` — witch / wood-demon → replace `_draw()` in
+  `scripts/enemy.gd`.
+- `assets/backgrounds/`, `assets/tiles/` — tree tunnel, chapel, ground →
+  replace `_draw()` / platform polygons in `scripts/room.gd`; room geometry
+  data stays put.
+- `assets/ui/` — title/HUD art → `scripts/main.gd` `_build_ui()`.
+- `assets/audio/` — Adam's tracks per area, when he lifts release holds.
+
+## Layout
+
+```
+project.godot            Godot 4.8, GL Compatibility, input map
+scenes/main.tscn         title + HUD + game node (extends MetSysGame)
+scenes/player.tscn       MourningStar (CharacterBody2D + camera)
+rooms/                   4 Circle of Lilith rooms + MapData.txt
+scripts/                 main, player, enemy, room builder, interactables
+resources/               MetSysSettings.tres
+addons/MetroidvaniaSystem/  MetSys (MIT — see its LICENSE.txt)
+assets/                  drop-in art/audio, by category
+tests/headless_test.*    smoke test (rooms, transition, key/door, save)
+tests/screenshot.*       renders title + gameplay PNGs into docs/
+```
+
+## Canon rules kept
+
+- Knightmare whisper lines verbatim from the Nov 13, 2026 script
+  (as filed in the Circle of Lilith chapter, Dec 12, 2026).
+- The trapped are unnamed rooted silhouettes in the background —
+  never fought, never freed.
+- Nothing invented beyond the Black Hole; the chapel door ends the slice.
+
+## Known gaps (next builds, in plan order)
+
+1. Chapel interior (K.I.S.A. area) + Carnival of Sins — completes Lust.
+2. The Road opening as tutorial.
+3. Remaining Descent areas in storyline order.
+4. Abilities/relics, bosses, inventory — only as Adam rules them.
+5. Real art/animation, Adam's music, gamepad + touch, web/Windows export.
+
+Feel/tuning (speed, jump, combat) is unjudged until Adam plays it.

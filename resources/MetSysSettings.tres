@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://knightset001"]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaSystem/Scripts/Settings.gd" id="1"]
+[ext_resource type="Resource" path="res://addons/MetroidvaniaSystem/Themes/Exquisite/Theme.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/custom_elements.gd" id="3"]
+
+[resource]
+script = ExtResource("1")
+theme = ExtResource("2")
+map_data_file = "res://rooms/MapData.txt"
+in_game_cell_size = Vector2(960, 540)
+discover_whole_rooms = true
+custom_element_script = ExtResource("3")
+_last_scene_folder = "res://rooms"
